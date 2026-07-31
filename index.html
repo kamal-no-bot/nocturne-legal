@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nocturne — Privacy Policy</title>
+  <style>
+    :root { color-scheme: light dark; --bg:#fff; --fg:#1a1a1a; --muted:#555;
+            --accent:#b57718; --rule:#e5e5e5; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg:#0f1720; --fg:#e9eef3; --muted:#9fabb6;
+              --accent:#d99933; --rule:#24303b; } }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { background:var(--bg); color:var(--fg);
+           font:17px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI",
+           Roboto, Helvetica, Arial, sans-serif; padding:3rem 1.25rem 5rem; }
+    main { max-width:44rem; margin:0 auto; }
+    h1 { font-size:2rem; line-height:1.2; margin-bottom:.35rem; }
+    .meta { color:var(--muted); font-size:.95rem; margin-bottom:2.25rem; }
+    h2 { font-size:1.25rem; margin:2.25rem 0 .6rem; padding-top:1.5rem;
+         border-top:1px solid var(--rule); }
+    p { margin-bottom:.9rem; } ul { margin:0 0 .9rem 1.4rem; }
+    li { margin-bottom:.45rem; } strong { font-weight:600; }
+    .highlight { border-left:3px solid var(--accent); padding:.75rem 1rem;
+                 margin:1.25rem 0; border-radius:0 8px 8px 0;
+                 background:color-mix(in srgb, var(--accent) 7%, var(--bg)); }
+    a { color:var(--accent); }
+  </style>
+</head>
+<body><main>
+  <h1>Nocturne — Privacy Policy</h1>
+  <p class="meta">Effective date: July 31, 2026 · Applies to the iOS app
+  “Nocturne: Card Scanner &amp; Value” (Nocturne)</p>
+
+  <p>Nocturne is a Pokémon and Magic: The Gathering card scanner, collection
+  tracker and value guide. Its card catalog and prices ship inside the app, and
+  everything you create in it stays on your device. The short version:</p>
+
+  <div class="highlight"><p><strong>No accounts, no ads, no analytics, no
+  tracking. Your collection lives on your device.</strong> Nocturne has no
+  sign-up, shows no ads, contains no analytics or advertising SDKs, and never
+  sells or shares your data — because it never has it. The only network
+  connections the app makes are described below, and none of them carry your
+  personal information.</p></div>
+
+  <h2>App integrity &amp; configuration (Firebase)</h2>
+  <p>Nocturne contacts Google Firebase for exactly one purpose: to verify that
+  the running copy of the app is a genuine, unmodified build from the App Store
+  and to fetch the configuration value the app needs to unlock its bundled card
+  database. This is an anti-piracy measure that protects the app's licensed
+  catalog — it is not analytics and it is not tied to you.</p>
+  <ul>
+    <li><strong>Firebase App Check (Apple App Attest / DeviceCheck):</strong>
+    your device asks Apple to vouch that the app is authentic. This sends
+    device-integrity attestation tokens to Apple and Google. These tokens prove
+    "this is a real device running an unmodified Nocturne" — they do not
+    identify you.</li>
+    <li><strong>Firebase Remote Config:</strong> the app fetches a small
+    configuration value used to unlock the bundled catalog. This request
+    includes a <strong>Firebase installation identifier</strong> (a random ID
+    unique to this installation of this app — it resets if you reinstall and is
+    different in every app) plus basic device information such as country code,
+    language, time zone, OS version and the app's bundle ID.</li>
+  </ul>
+  <p>No personal data, no advertising identifiers and no analytics are involved.
+  The <strong>Firebase Analytics SDK is not present in the app</strong> — only
+  the App Check and Remote Config components are linked. The app typically needs
+  this connection once, on first launch; the result is then cached on your
+  device. Google's handling of this data is described in the
+  <a href="https://policies.google.com/privacy" rel="noopener">Google Privacy
+  Policy</a> and
+  <a href="https://firebase.google.com/support/privacy" rel="noopener">Privacy
+  and Security in Firebase</a>.</p>
+
+  <h2>Camera</h2>
+  <p>Nocturne uses the camera to scan cards and to photograph them for digital
+  grading. All recognition and grading happens <strong>entirely on your
+  device</strong> using Apple's on-device Vision framework and the app's bundled
+  card index. Camera frames and photos are <strong>never uploaded
+  anywhere</strong>. Grading photos and scan images you keep are stored in the
+  app's private storage on your device, and nothing from the camera ever reaches
+  the developer or any third party.</p>
+
+  <h2>Photo library</h2>
+  <p>If you choose to identify a card from an existing photo, the app reads only
+  the photos you pick, and the identification runs on-device just like a live
+  scan. The photos are not uploaded. Separately, if you save a share image (for
+  example a portfolio card) the app uses add-only access to write that image to
+  your photo library — it does not read your library to do so. Both permissions
+  are optional and everything stays on your device.</p>
+
+  <h2>Card images</h2>
+  <p>Card artwork displayed in the app is fetched on demand from the public
+  sources the catalog is built from — the Pokémon TCG API image servers
+  (images.pokemontcg.io) and Scryfall's image servers (cards.scryfall.io). Like
+  any web request, fetching an image <strong>exposes your IP address to those
+  services</strong>; that is standard web behavior and the request contains
+  nothing else about you. Downloaded images are cached on your device so
+  repeat views are served locally. The developer operates no image server and
+  does not see these requests.</p>
+
+  <h2>eBay price lookups</h2>
+  <p>Card pages offer buttons to check live eBay prices ("Sold prices" / "For
+  sale now"). Tapping one opens <strong>eBay's own website inside an in-app
+  Safari view</strong> (Apple's SFSafariViewController) with a search for that
+  card. Nothing is scraped and no eBay API is called — it is simply a link.
+  While you are on eBay's pages,
+  <a href="https://www.ebay.com/help/policies/member-behaviour-policies/user-privacy-notice-privacy-policy" rel="noopener">eBay's
+  privacy policy</a> applies. The in-app Safari view is isolated from the app:
+  Nocturne cannot see what you do there.</p>
+
+  <h2>iCloud backup (optional)</h2>
+  <p>You can optionally turn on iCloud backup in Settings. When enabled, the app
+  writes a backup of your collections, portfolio, grades and custom cards to
+  <strong>your own private iCloud Drive</strong> (the app's iCloud container in
+  your Apple account). This backup is protected by your Apple ID, is visible only
+  to you, and <strong>the developer cannot read it</strong> — there is no
+  developer server involved. It is off by default; turn it off any time in
+  Nocturne's Settings under "iCloud Backup", and it also stops working if you
+  sign out of iCloud on the device.</p>
+
+  <h2>Purchases</h2>
+  <p>Nocturne offers optional Premium subscriptions. Payment is handled entirely
+  by <strong>Apple</strong> through the App Store — the app never sees your name,
+  payment details or billing address. On your device the app stores only an
+  anonymous entitlement flag ("Premium active: yes/no") derived from your App
+  Store transaction. Apple's handling of purchase data is covered by
+  <a href="https://www.apple.com/legal/privacy/" rel="noopener">Apple's privacy
+  policy</a>.</p>
+
+  <h2>Deleting your data</h2>
+  <ul>
+    <li><strong>On-device data:</strong> use "Clear all local data" in Nocturne's
+    Settings, or simply delete the app — collections, portfolio, grades, scan
+    history, photos and caches are all removed with it.</li>
+    <li><strong>iCloud backup:</strong> turn off iCloud backup in the app, then
+    remove the backup files from iCloud Drive via iOS Settings → your Apple
+    Account → iCloud → Manage Account Storage → Nocturne.</li>
+    <li><strong>Firebase:</strong> the app stores no data about you with
+    Firebase; the installation identifier is abandoned when you delete the app,
+    and Google deletes data tied to it per its retention policies.</li>
+  </ul>
+
+  <h2>Data collection summary</h2>
+  <ul>
+    <li>No account, sign-up or login — the app has none.</li>
+    <li>No analytics, no advertising SDKs, no tracking, no data sale — ever.</li>
+    <li>Card scanning and grading run entirely on-device; photos are never
+    uploaded.</li>
+    <li>Your collections, portfolio and grades are stored locally on your device
+    (and, only if you opt in, in your own private iCloud).</li>
+    <li>The app's only server contact is Google Firebase for app-integrity
+    verification and catalog-unlock configuration — a random installation ID and
+    device-integrity tokens, not linked to your identity and not used for
+    tracking.</li>
+    <li>Card images load from the public Pokémon TCG and Scryfall image servers;
+    eBay lookups open eBay's website in an in-app browser.</li>
+    <li>Purchases are processed by Apple; the app keeps only an anonymous
+    entitlement status.</li>
+  </ul>
+
+  <h2>Children's privacy</h2>
+  <p>Nocturne does not collect personal information from anyone, including
+  children. There are no accounts, no social features, no ads and no third-party
+  analytics. The only external content a child could reach is the eBay page
+  described above, which is opened explicitly by the user.</p>
+
+  <h2>Changes to this policy</h2>
+  <p>If Nocturne's data practices ever change, this policy will be updated here
+  and the effective date above revised. Material changes (for example, if a
+  future version added accounts or sync) will also be highlighted in the app's
+  release notes.</p>
+
+  <h2>Contact</h2>
+  <p>Questions about privacy in Nocturne? Email
+  <a href="mailto:engr.kamalnasir@gmail.com">engr.kamalnasir@gmail.com</a>.</p>
+</main></body>
+<!--
+  App Store Connect — App Privacy (nutrition label) answers for this build.
+  Source: firebase.google.com/docs/ios/app-store-data-collection (verified
+  2026-07-31) + firebase.google.com/docs/projects/manage-installations.
+  SDKs linked: FirebaseAppCheck, FirebaseRemoteConfig ONLY (no FirebaseAnalytics).
+
+  Q: "Do you or your third-party partners collect data from this app?"
+  A: YES (Firebase App Check / Remote Config requests reach Google servers).
+
+  Declare exactly ONE data type:
+    Data type:            Identifiers -> Device ID
+                          (covers: Firebase installation ID sent by Remote
+                          Config; App Attest attestation/assertion objects and
+                          DeviceCheck DCDevice tokens sent by App Check;
+                          Firebase user agent)
+    Usage / purpose:      App Functionality
+    Linked to identity:   NO  ("No, data collected from this app is not linked
+                          to the user's identity" — there are no accounts and
+                          the FID is per-install, not personal)
+    Used for tracking:    NO
+
+  Everything else: NOT collected. In particular do NOT declare:
+    - Location (Remote Config sends device country/language/time zone as
+      locale-level config-targeting signals; this is not location data under
+      Apple's definitions and Google maps it to no Apple category)
+    - Purchases (StoreKit handled by Apple, not developer-collected)
+    - Photos/Videos, User Content (never leave the device)
+    - Usage Data / Diagnostics (no analytics or crash SDK present)
+  Resulting label: "Data Not Linked to You: Identifiers (Device ID)".
+-->
+</html>
