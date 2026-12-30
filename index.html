@@ -29,12 +29,12 @@
 </head>
 <body><main>
   <h1>Nocturne Privacy Policy</h1>
-  <p class="meta">Effective date: July 31, 2026 · Applies to the iOS app
+  <p class="meta">Effective date: December 30, 2026 · Applies to the iOS app
   “Nocturne: Card Scanner &amp; Value” (Nocturne)</p>
 
   <p>Nocturne is a Pokémon, Magic: The Gathering and One Piece Card Game
-  scanner, collection tracker and value guide. Its card catalog and prices ship inside the app, and
-  everything you create in it stays on your device. The short version:</p>
+  scanner, collection tracker and value guide. Its card catalog and prices ship inside the app and are
+  renewed by small downloads, and everything you create in it stays on your device. The short version:</p>
 
   <div class="highlight"><p><strong>No accounts, no ads, no analytics, no
   tracking. Your collection lives on your device.</strong> Nocturne has no
@@ -46,7 +46,7 @@
   <h2>App integrity &amp; configuration (Firebase)</h2>
   <p>Nocturne contacts Google Firebase for exactly one purpose: to verify that
   the running copy of the app is a genuine, unmodified build from the App Store
-  and to fetch the configuration value the app needs to unlock its bundled card
+  and to fetch the key the app needs to unlock its card
   database. This is an anti-piracy measure that protects the app's licensed
   catalog, it is not analytics and it is not tied to you.</p>
   <ul>
@@ -55,8 +55,11 @@
     device-integrity attestation tokens to Apple and Google. These tokens prove
     "this is a real device running an unmodified Nocturne", they do not
     identify you.</li>
-    <li><strong>Firebase Remote Config:</strong> the app fetches a small
-    configuration value used to unlock the bundled catalog. This request
+    <li><strong>Cloud Firestore (from version 1.5):</strong> the app reads one
+    small document, part of the key that unlocks the card catalog. The app
+    writes nothing to it.</li>
+    <li><strong>Firebase Remote Config (version 1.4 and earlier):</strong> the
+    same key was fetched as a configuration value. That request
     includes a <strong>Firebase installation identifier</strong> (a random ID
     unique to this installation of this app, it resets if you reinstall and is
     different in every app) plus basic device information such as country code,
@@ -64,7 +67,7 @@
   </ul>
   <p>No personal data, no advertising identifiers and no analytics are involved.
   The <strong>Firebase Analytics SDK is not present in the app</strong>, only
-  the App Check and Remote Config components are linked. The app typically needs
+  the App Check component is linked. The app typically needs
   this connection once, on first launch; the result is then cached on your
   device. Google's handling of this data is described in the
   <a href="https://policies.google.com/privacy" rel="noopener">Google Privacy
@@ -72,11 +75,24 @@
   <a href="https://firebase.google.com/support/privacy" rel="noopener">Privacy
   and Security in Firebase</a>.</p>
 
+  <h2>Card data downloads (from version 1.6)</h2>
+  <p>New cards, prices and the files the scanner compares cards with are
+  downloaded from the developer's own storage at data.madebykamal.app, which is
+  hosted by <strong>Cloudflare</strong>. The app looks for new data at most once a
+  day on Wi-Fi. You can switch this off in Settings, or ask for an update
+  yourself. The large scanner files for Pokémon and Magic download only when you
+  tap Download. These requests ask for a file and carry nothing about you, your
+  cards or your collection. Like any web request, they
+  <strong>expose your IP address</strong> to the server, as described in
+  <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">Cloudflare's
+  privacy policy</a>. The developer does not use them to identify or count
+  people.</p>
+
   <h2>Camera</h2>
   <p>Nocturne uses the camera to scan cards and to photograph them for digital
   grading. All recognition and grading happens <strong>entirely on your
-  device</strong> using Apple's on-device Vision framework and the app's bundled
-  card index. Camera frames and photos are <strong>never uploaded
+  device</strong> using Apple's on-device Vision framework and a card
+  index stored on your device. Camera frames and photos are <strong>never uploaded
   anywhere</strong>. Grading photos and scan images you keep are stored in the
   app's private storage on your device, and nothing from the camera ever reaches
   the developer or any third party.</p>
@@ -91,12 +107,14 @@
 
   <h2>Card images</h2>
   <p>Card artwork displayed in the app is fetched on demand from the public
-  sources the catalog is built from, the Pokémon TCG API image servers
-  (images.pokemontcg.io) and Scryfall's image servers (cards.scryfall.io). Like
+  sources the catalog is built from: the Pokémon TCG API (images.pokemontcg.io),
+  Scrydex (images.scrydex.com), Scryfall (cards.scryfall.io) and the official
+  Japanese Pokémon and One Piece card sites (www.pokemon-card.com and
+  en.onepiece-cardgame.com). Like
   any web request, fetching an image <strong>exposes your IP address to those
   services</strong>; that is standard web behavior and the request contains
   nothing else about you. Downloaded images are cached on your device so
-  repeat views are served locally. The developer operates no image server and
+  repeat views are served locally. The developer runs no card image server and
   does not see these requests.</p>
 
   <h2>eBay price lookups</h2>
@@ -149,11 +167,12 @@
     uploaded.</li>
     <li>Your collections, portfolio and grades are stored locally on your device
     (and, only if you opt in, in your own private iCloud).</li>
-    <li>The app's only server contact is Google Firebase for app-integrity
-    verification and catalog-unlock configuration, a random installation ID and
-    device-integrity tokens, not linked to your identity and not used for
-    tracking.</li>
-    <li>Card images load from the public Pokémon TCG and Scryfall image servers;
+    <li>Google Firebase is used only to verify the app and unlock the catalog,
+    with a random installation ID and device-integrity tokens, not linked to your
+    identity and not used for tracking.</li>
+    <li>From version 1.6, card data files download from the developer's storage on
+    Cloudflare. The requests carry nothing about you or your collection.</li>
+    <li>Card images load from the public image servers named above;
     eBay lookups open eBay's website in an in-app browser.</li>
     <li>Purchases are processed by Apple; the app keeps only an anonymous
     entitlement status.</li>
@@ -180,10 +199,10 @@
   App Store Connect, App Privacy (nutrition label) answers for this build.
   Source: firebase.google.com/docs/ios/app-store-data-collection (verified
   2026-07-31) + firebase.google.com/docs/projects/manage-installations.
-  SDKs linked: FirebaseAppCheck, FirebaseRemoteConfig ONLY (no FirebaseAnalytics).
+  SDKs linked since 1.5: FirebaseAppCheck ONLY; the key document is read over REST (no FirebaseAnalytics).
 
   Q: "Do you or your third-party partners collect data from this app?"
-  A: YES (Firebase App Check / Remote Config requests reach Google servers).
+  A: YES (Firebase App Check requests reach Google servers).
 
   Declare exactly ONE data type:
     Data type:            Identifiers -> Device ID
